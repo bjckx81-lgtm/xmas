@@ -60,8 +60,8 @@ body{
 
 /* 树干：圆柱体，不随树旋转 */
 .trunk{
-  position:absolute;left:50%;top:50%;width:17px;height:56px;
-  transform:translate(-50%,calc(-50% + 134px));
+  position:absolute;left:50%;top:50%;width:17px;height:36px;
+  transform:translate(-50%,calc(-50% + 122px));
   border-radius:3px 3px 2px 2px;z-index:1;
   background:linear-gradient(90deg,#100703 0%,#27160b 17%,#3d2513 46%,#2c1a0c 72%,#130a04 100%);
   box-shadow:inset -3px 0 7px rgba(0,0,0,.6),inset 3px 0 6px rgba(255,205,150,.10),0 7px 14px rgba(0,0,0,.5);
@@ -144,7 +144,7 @@ body{
 
 /* 底座 */
 .base{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 178px));
+  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 150px));
   display:flex;align-items:flex-end;gap:7px;z-index:6;pointer-events:none;
 }
 .gift{position:relative;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
@@ -187,8 +187,8 @@ body{
   .r4 .card{--w:60px;--h:80px;--r:90px}
   .r5 .card{--w:66px;--h:88px;--r:106px}
   .scene{perspective:1800px}
-  .trunk{width:21px;height:68px;transform:translate(-50%,calc(-50% + 161px))}
-  .base{transform:translate(-50%,calc(-50% + 216px))}
+  .trunk{width:21px;height:44px;transform:translate(-50%,calc(-50% + 148px))}
+  .base{transform:translate(-50%,calc(-50% + 188px))}
 }
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
 </style>
