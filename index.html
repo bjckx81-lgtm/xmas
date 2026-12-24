@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070f">
+<title>迎盼 · 平安夜</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400&display=swap">
+<style>
+:root{
+  --ink:#f4eee5; --gold:#e6c793;
+  --serif:"Noto Serif SC",Songti SC,STSong,serif;
+  --sans:"Noto Sans SC","PingFang SC",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#05070f;color:var(--ink);font-family:var(--sans)}
+body{
+  background:radial-gradient(120% 78% at 50% 8%,#121a38 0%,#0a0e20 46%,#05070f 100%);
+  -webkit-user-select:none;user-select:none;
+}
+#snow{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+
+.wrap{
+  position:relative;z-index:2;height:100%;height:100svh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 2.4vh) 0 calc(env(safe-area-inset-bottom) + 2.4vh);
+}
+
+.eyebrow{
+  font-size:10px;letter-spacing:.5em;text-indent:.5em;color:rgba(230,199,147,.62);
+  font-family:var(--serif);flex:0 0 auto;
+}
+.name{
+  margin-top:12px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.5rem,7.2vw,2.05rem);letter-spacing:.3em;text-indent:.3em;
+  background:linear-gradient(180deg,#fffaf0,#ddb980 76%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  flex:0 0 auto;
+}
+
+/* ===== 3D 场景 ===== */
+.scene{
+  position:relative;flex:0 0 auto;width:100%;height:min(53vh,420px);
+  display:flex;align-items:center;justify-content:center;
+  perspective:2100px;perspective-origin:50% 50%;
+}
+/* 树后的一团柔绿雾，不画实体锥 */
+.cone{
+  position:absolute;left:50%;top:50%;width:min(78vw,320px);height:min(46vh,340px);
+  transform:translate(-50%,-52%);
+  background:radial-gradient(60% 70% at 50% 42%,rgba(34,120,84,.30),rgba(16,70,50,.10) 62%,transparent 82%);
+  clip-path:polygon(50% 2%,97% 100%,3% 100%);
+  filter:blur(26px);opacity:.55;pointer-events:none;z-index:0;
+}
+.glow{
+  position:absolute;left:50%;top:50%;width:66vw;height:24vh;
+  transform:translate(-50%,-44%);pointer-events:none;z-index:0;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(230,199,147,.12),transparent 72%);
+}
+.tree{
+  position:relative;width:0;height:0;z-index:2;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.ring{
+  position:absolute;left:0;top:0;width:0;height:0;
+  transform-style:preserve-3d;
+  transform:translateY(var(--y,0px));
+}
+/* billboard：卡片始终正面朝向观众，只会绕轴公转 */
+.card{
+  position:absolute;left:0;top:0;
+  width:var(--w);height:var(--h);
+  margin-left:calc(var(--w) / -2);margin-top:calc(var(--h) / -2);
+  border-radius:6px;overflow:hidden;
+  transform:rotateY(var(--a)) translateZ(var(--r)) rotateY(calc(-1 * var(--a) - var(--spin,0deg)));
+  box-shadow:0 7px 20px rgba(0,0,0,.62),0 0 0 1px rgba(230,199,147,.5),0 0 12px rgba(230,199,147,.10);
+  background:
+    linear-gradient(158deg,rgba(255,240,214,.16),rgba(255,214,150,.05) 46%,rgba(12,16,30,.35)),
+    #131a2c;
+}
+.card::after{
+  content:"";position:absolute;inset:0;border-radius:7px;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,246,225,.16),transparent 38%,rgba(4,6,14,.20));
+}
+.card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease}
+
+.r1{--y:-116px}
+.r2{--y:-46px}
+.r3{--y:30px}
+.r4{--y:112px}
+.r1 .card{--w:42px;--h:56px;--r:34px}
+.r2 .card{--w:48px;--h:64px;--r:58px}
+.r3 .card{--w:56px;--h:74px;--r:80px}
+.r4 .card{--w:64px;--h:84px;--r:100px}
+
+/* 星星 */
+.star{
+  position:absolute;left:50%;top:50%;width:26px;height:26px;
+  transform:translate(-50%,calc(-50% - 160px));
+  z-index:5;pointer-events:none;
+  filter:drop-shadow(0 0 14px rgba(255,214,138,.92));
+  animation:pulse 3.2s ease-in-out infinite;
+}
+@keyframes pulse{
+  0%,100%{transform:translate(-50%,calc(-50% - 160px)) scale(1);opacity:.9}
+  50%{transform:translate(-50%,calc(-50% - 160px)) scale(1.13);opacity:1}
+}
+
+/* 底座 */
+.base{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 174px));
+  display:flex;align-items:flex-end;gap:6px;z-index:6;pointer-events:none;
+}
+.gift{position:relative;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.gift::before{content:"";position:absolute;top:50%;left:0;right:0;height:2.5px;transform:translateY(-50%);background:rgba(255,248,232,.6)}
+.gift::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2.5px;transform:translateX(-50%);background:rgba(255,248,232,.6)}
+.g1{width:26px;height:22px;background:linear-gradient(158deg,#b5382f,#751c17)}
+.g2{width:34px;height:28px;background:linear-gradient(158deg,#c9a25e,#8a6529)}
+.g3{width:22px;height:18px;background:linear-gradient(158deg,#2f6b52,#163c2c)}
+
+.copy{flex:0 0 auto;text-align:center;padding:0 34px}
+.copy p{
+  font-family:var(--serif);font-size:clamp(.9rem,3.85vw,1.02rem);
+  line-height:1.95;letter-spacing:.09em;color:rgba(244,238,229,.82);
+}
+.copy .en{
+  margin-top:10px;font-family:var(--serif);font-style:italic;
+  font-size:9.5px;letter-spacing:.34em;color:rgba(230,199,147,.4);
+}
+
+/* 音乐 */
+#music{
+  position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:20;
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(12,16,32,.66);border:1px solid rgba(230,199,147,.28);
+  color:var(--gold);font-size:14px;
+}
+#music::before{content:"♪"}
+#music.on{animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(min-width:520px){
+  .r1 .card{--w:50px;--h:66px;--r:46px}
+  .r2 .card{--w:58px;--h:78px;--r:78px}
+  .r3 .card{--w:66px;--h:88px;--r:108px}
+  .r4 .card{--w:76px;--h:100px;--r:136px}
+  .scene{perspective:1800px}
+}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<div class="wrap">
+  <p class="eyebrow">平安夜 · 2026</p>
+  <h1 class="name">迎盼</h1>
+
+  <div class="scene">
+    <div class="glow"></div>
+    <div class="cone"></div>
+
+    <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 1.6l2.46 6.9 7.34.28-5.76 4.54 2.02 7.06L12 16.06 5.94 20.4l2.02-7.06L2.2 8.78l7.34-.28z" fill="#ffdf9c"/>
+    </svg>
+
+    <div class="tree" id="tree">
+      <div class="ring r1">
+        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IMcYbEEjNoWrF7xTjeCc59mUnFe" alt=""></div>
+        <div class="card" style="--a:120deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAhxbneLWoCn8yxZSF2c80ocngh" alt=""></div>
+        <div class="card" style="--a:240deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R3SKbsyDCosbSfxT4ntcI1gGnyd" alt=""></div>
+      </div>
+
+      <div class="ring r2">
+        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcI3b99yWowpxvxsN7gc5kyQnoe" alt=""></div>
+        <div class="card" style="--a:72deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ByzEbSxNyo4zbEx9OJMcWivmnIc" alt=""></div>
+        <div class="card" style="--a:144deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AswlbtgThoIvgdxKIDHc7rY6nOh" alt=""></div>
+        <div class="card" style="--a:216deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F35ebvtFyoCOLzxhSOwcmUEonSg" alt=""></div>
+        <div class="card" style="--a:288deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnKHbU9C5oWfM5xNT2Yc1WsInld" alt=""></div>
+      </div>
+
+      <div class="ring r3">
+        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MRl2bIA0koMDM7xeLvtc4AIqnUk" alt=""></div>
+        <div class="card" style="--a:51deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ke1CbkpYVoPmz3xxLCzcyHsfnKg" alt=""></div>
+        <div class="card" style="--a:103deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IorbbrHGeozcttxE5nscY2DLn44" alt=""></div>
+        <div class="card" style="--a:154deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LS1VbukeVouh9IxatAjcYqKsnNg" alt=""></div>
+        <div class="card" style="--a:206deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZxubbABr3oZ9wZxAGVGcKoRbnIb" alt=""></div>
+        <div class="card" style="--a:257deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UvtvbpPi3ojcD3xqpEDcPEVXn8c" alt=""></div>
+        <div class="card" style="--a:309deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gm3objGNNop68ixm2UmcnZORncd" alt=""></div>
+      </div>
+
+      <div class="ring r4">
+        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XgLybFVvXo6DHfxm1o6cxBYWnUg" alt=""></div>
+        <div class="card" style="--a:40deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xp4ib7umuoh1bhxluOmc0Ladnng" alt=""></div>
+        <div class="card" style="--a:80deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CaAxbPnooo7Cc7xkEDfc4fYHnOn" alt=""></div>
+        <div class="card" style="--a:120deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3zLbCTiYoCQZox1IPjcfibMnQP" alt=""></div>
+        <div class="card" style="--a:160deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TpEFbdTdQoUz1wxTWcbcauSXn0g" alt=""></div>
+        <div class="card" style="--a:200deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFl9bJtchoMVvUxErolcvzx2nGh" alt=""></div>
+        <div class="card" style="--a:240deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WueNbkGk8ofQstxxSgtcm34Mnog" alt=""></div>
+        <div class="card" style="--a:280deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q10JbGSPboy4WZxtUmXcmpj8nBf" alt=""></div>
+        <div class="card" style="--a:320deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Am19b84ReoqdOgxR8dHc8s6Jnfd" alt=""></div>
+      </div>
+    </div>
+
+    <div class="base">
+      <span class="gift g1"></span><span class="gift g2"></span><span class="gift g3"></span>
+    </div>
+  </div>
+
+  <div class="copy">
+    <p>树上挂的不是礼物，<br>是这三年多的你。</p>
+    <p class="en">MERRY CHRISTMAS</p>
+  </div>
+</div>
+
+<button id="music" aria-label="音乐"></button>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- 雪 ---------- */
+  var cv = document.getElementById('snow'), ctx = cv.getContext('2d');
+  var W = 0, H = 0, dpr = 1, flakes = [], last = 0;
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    flakes = [];
+    var n = W < 520 ? 44 : 76;
+    for (var i = 0; i < n; i++) {
+      flakes.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.5 + Math.random() * 1.5,
+        vy: 12 + Math.random() * 26,
+        vx: -5 + Math.random() * 10,
+        ph: Math.random() * 6.28,
+        o: 0.35 + Math.random() * 0.5
+      });
+    }
+  }
+  function loop(t) {
+    var dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+    ctx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.vy * dt;
+      f.x += (f.vx + Math.sin(t * 0.0006 + f.ph) * 8) * dt;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x < -6) f.x = W + 6;
+      if (f.x > W + 6) f.x = -6;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fillStyle = 'rgba(255,251,243,' + f.o + ')';
+      ctx.fill();
+    }
+    requestAnimationFrame(loop);
+  }
+  resize();
+  window.addEventListener('resize', function () { clearTimeout(window.__rz); window.__rz = setTimeout(resize, 200); });
+  requestAnimationFrame(loop);
+
+  /* ---------- 照片串行载入（避免并发被 CDN 拒） ---------- */
+  var imgs = [].slice.call(document.querySelectorAll('.card img'));
+  var nextIdx = 0;
+  function worker() {
+    if (nextIdx >= imgs.length) return;
+    var im = imgs[nextIdx++];
+    var src = im.getAttribute('data-src'), tries = 0;
+    if (!src) { worker(); return; }
+    (function load() {
+      var probe = new Image();
+      probe.onload = function () {
+        im.src = src;
+        im.style.opacity = '1';
+        setTimeout(worker, 20);
+      };
+      probe.onerror = function () {
+        tries++;
+        if (tries < 4) setTimeout(load, 400 * tries);
+        else setTimeout(worker, 80);
+      };
+      probe.src = src;
+    })();
+  }
+  /* 3 路并发：比 24 张齐发不易被 CDN 拒，又比纯串行快 3 倍 */
+  for (var w = 0; w < 3; w++) setTimeout(worker, w * 60);
+
+  /* ---------- 旋转（卡片 billboard 跟随） ---------- */
+  var tree = document.getElementById('tree');
+  var rot = -10, vel = 0.15, dragging = false, lastX = 0, resumeAt = 0;
+  function tick() {
+    var now = performance.now();
+    if (!dragging && now > resumeAt) {
+      rot += vel;
+      if (vel < 0.15) vel += 0.004;
+    }
+    tree.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg)';
+    tree.style.setProperty('--spin', rot.toFixed(2) + 'deg');
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  var scene = document.querySelector('.scene');
+  scene.addEventListener('touchstart', function (e) {
+    dragging = true; lastX = e.touches[0].clientX; vel = 0;
+  }, { passive: true });
+  scene.addEventListener('touchmove', function (e) {
+    if (!dragging) return;
+    var x = e.touches[0].clientX;
+    rot += (x - lastX) * 0.42;
+    lastX = x;
+  }, { passive: true });
+  scene.addEventListener('touchend', function () {
+    dragging = false; resumeAt = performance.now() + 900;
+  }, { passive: true });
+  scene.addEventListener('mousedown', function (e) {
+    dragging = true; lastX = e.clientX; vel = 0;
+  });
+  window.addEventListener('mousemove', function (e) {
+    if (!dragging) return;
+    rot += (e.clientX - lastX) * 0.42; lastX = e.clientX;
+  });
+  window.addEventListener('mouseup', function () {
+    if (!dragging) return;
+    dragging = false; resumeAt = performance.now() + 900;
+  });
+
+  /* ---------- 圣诞音乐：Jingle Bells + 低音铺底（八音盒音色） ---------- */
+  var AC = null, master = null, playing = false, timer = null, btn = document.getElementById('music');
+  var N = {
+    G3: 196.00, A3: 220.00, B3: 246.94, F3: 174.61,
+    C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00
+  };
+
+  var SONG = [
+    ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
+    ['F4',1],['F4',1],['F4',2],
+    ['F4',1],['E4',1],['E4',2],
+    ['E4',1],['E4',1],['D4',1],['D4',1],['D4',2],['G4',2],
+
+    ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['E4',1],['E4',2],
+    ['E4',1],['G4',1],['C4',1.5],['D4',.5],['E4',4],
+    ['F4',1],['F4',1],['F4',2],
+    ['F4',1],['E4',1],['E4',2],
+    ['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]
+  ];
+  /* 每小节一个低音，铺出次中音和声 */
+  var BASS = ['C4','G3','C4','F3','C4','G3','C4','F3','C4','G3','C4'];
+  var BEAT = 0.40;
+
+  function initAudio() {
+    if (AC) return;
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    AC = new Ctx();
+    master = AC.createGain();
+    master.gain.value = 0.15;
+    var lp = AC.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 2600;
+    var dly = AC.createDelay(1.0);
+    dly.delayTime.value = 0.21;
+    var fb = AC.createGain(); fb.gain.value = 0.26;
+    var wet = AC.createGain(); wet.gain.value = 0.32;
+    master.connect(lp);
+    lp.connect(AC.destination);
+    lp.connect(dly); dly.connect(fb); fb.connect(dly);
+    dly.connect(wet); wet.connect(AC.destination);
+  }
+
+  function bell(freq, at, dur, vol) {
+    var o1 = AC.createOscillator(), o2 = AC.createOscillator(), g = AC.createGain(), g2 = AC.createGain();
+    o1.type = 'sine'; o1.frequency.value = freq;
+    o2.type = 'triangle'; o2.frequency.value = freq * 2.004;
+    g2.gain.value = 0.22;
+    o2.connect(g2); g2.connect(g);
+    o1.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol || 1, at + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+    o1.start(at); o2.start(at);
+    o1.stop(at + dur + 0.06); o2.stop(at + dur + 0.06);
+  }
+
+  function scheduleLoop() {
+    var t0 = AC.currentTime + 0.15;
+    var t = t0, bar = t0;
+    for (var i = 0; i < SONG.length; i++) {
+      var f = N[SONG[i][0]], d = SONG[i][1] * BEAT;
+      bell(f, t, Math.max(0.26, d * 0.92));
+      t += d;
+    }
+    /* 低音：每 4 拍一次，音量压低 */
+    var bi = 0;
+    for (var b = 0; b < BASS.length; b++) {
+      bell(N[BASS[b]] * 0.5, bar + b * 4 * BEAT, 1.5, 0.34);
+    }
+    var total = (t - t0) * 1000 + 600;
+    timer = setTimeout(function () { if (playing) scheduleLoop(); }, total);
+  }
+
+  btn.addEventListener('click', function () {
+    if (!AC) initAudio();
+    if (AC.state === 'suspended') AC.resume();
+    if (!playing) {
+      playing = true; btn.classList.add('on'); scheduleLoop();
+    } else {
+      playing = false; btn.classList.remove('on');
+      if (timer) { clearTimeout(timer); timer = null; }
+      if (AC.state === 'running') AC.suspend();
+    }
+  });
+
+  var firstTouch = true;
+  document.addEventListener('touchstart', function () {
+    if (!firstTouch) return;
+    firstTouch = false;
+    if (!AC) initAudio();
+    if (AC.state === 'suspended') AC.resume();
+    if (!playing) { playing = true; btn.classList.add('on'); scheduleLoop(); }
+  }, { once: true, passive: true });
+})();
+</script>
+</body>
+</html>
