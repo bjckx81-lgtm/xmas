@@ -24,7 +24,7 @@ body{
 .wrap{
   position:relative;z-index:2;height:100%;height:100svh;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:calc(env(safe-area-inset-top) + 2.4vh) 0 calc(env(safe-area-inset-bottom) + 2.4vh);
+  padding:calc(env(safe-area-inset-top) + 1.6vh) 0 calc(env(safe-area-inset-bottom) + 1.6vh);
 }
 
 .eyebrow{
@@ -32,8 +32,8 @@ body{
   font-family:var(--serif);flex:0 0 auto;
 }
 .name{
-  margin-top:12px;font-family:var(--serif);font-weight:600;
-  font-size:clamp(1.5rem,7.2vw,2.05rem);letter-spacing:.3em;text-indent:.3em;
+  margin-top:10px;font-family:var(--serif);font-weight:600;
+  font-size:clamp(1.42rem,6.8vw,1.95rem);letter-spacing:.3em;text-indent:.3em;
   background:linear-gradient(180deg,#fffaf0,#ddb980 76%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
   flex:0 0 auto;
@@ -41,23 +41,42 @@ body{
 
 /* ===== 3D 场景 ===== */
 .scene{
-  position:relative;flex:0 0 auto;width:100%;height:min(53vh,420px);
+  position:relative;flex:0 0 auto;width:100%;height:min(56vh,430px);
   display:flex;align-items:center;justify-content:center;
-  perspective:2100px;perspective-origin:50% 50%;
+  perspective:2000px;perspective-origin:50% 50%;
 }
-/* 树后的一团柔绿雾，不画实体锥 */
 .cone{
-  position:absolute;left:50%;top:50%;width:min(78vw,320px);height:min(46vh,340px);
-  transform:translate(-50%,-52%);
+  position:absolute;left:50%;top:50%;width:min(86vw,336px);height:min(47vh,346px);
+  transform:translate(-50%,-57%);
   background:radial-gradient(60% 70% at 50% 42%,rgba(34,120,84,.30),rgba(16,70,50,.10) 62%,transparent 82%);
   clip-path:polygon(50% 2%,97% 100%,3% 100%);
-  filter:blur(26px);opacity:.55;pointer-events:none;z-index:0;
+  filter:blur(24px);opacity:.5;pointer-events:none;z-index:0;
 }
 .glow{
   position:absolute;left:50%;top:50%;width:66vw;height:24vh;
-  transform:translate(-50%,-44%);pointer-events:none;z-index:0;
+  transform:translate(-50%,-52%);pointer-events:none;z-index:0;
   background:radial-gradient(50% 50% at 50% 50%,rgba(230,199,147,.12),transparent 72%);
 }
+
+/* 树干：圆柱体，不随树旋转 */
+.trunk{
+  position:absolute;left:50%;top:50%;width:17px;height:56px;
+  transform:translate(-50%,calc(-50% + 134px));
+  border-radius:3px 3px 2px 2px;z-index:1;
+  background:linear-gradient(90deg,#100703 0%,#27160b 17%,#3d2513 46%,#2c1a0c 72%,#130a04 100%);
+  box-shadow:inset -3px 0 7px rgba(0,0,0,.6),inset 3px 0 6px rgba(255,205,150,.10),0 7px 14px rgba(0,0,0,.5);
+}
+.trunk::before{
+  content:"";position:absolute;left:-1px;right:-1px;top:-3px;height:8px;border-radius:50%;
+  background:radial-gradient(52% 52% at 50% 45%,#7d5129,#4a2e18 68%,#241409);
+  box-shadow:0 0 7px rgba(255,190,120,.15);
+}
+.trunk::after{
+  content:"";position:absolute;left:-10px;right:-10px;bottom:-6px;height:9px;border-radius:50%;
+  background:radial-gradient(50% 50% at 50% 40%,rgba(230,199,147,.14),transparent 72%);
+  filter:blur(3px);
+}
+
 .tree{
   position:relative;width:0;height:0;z-index:2;
   transform-style:preserve-3d;
@@ -68,7 +87,7 @@ body{
   transform-style:preserve-3d;
   transform:translateY(var(--y,0px));
 }
-/* billboard：卡片始终正面朝向观众，只会绕轴公转 */
+/* billboard：照片始终正面朝人，只绕轴公转 */
 .card{
   position:absolute;left:0;top:0;
   width:var(--w);height:var(--h);
@@ -81,72 +100,95 @@ body{
     #131a2c;
 }
 .card::after{
-  content:"";position:absolute;inset:0;border-radius:7px;pointer-events:none;
+  content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,246,225,.16),transparent 38%,rgba(4,6,14,.20));
 }
 .card img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease}
 
-.r1{--y:-116px}
-.r2{--y:-46px}
-.r3{--y:30px}
-.r4{--y:112px}
-.r1 .card{--w:42px;--h:56px;--r:34px}
-.r2 .card{--w:48px;--h:64px;--r:58px}
-.r3 .card{--w:56px;--h:74px;--r:80px}
-.r4 .card{--w:64px;--h:84px;--r:100px}
+.r1{--y:-150px}
+.r2{--y:-96px}
+.r3{--y:-42px}
+.r4{--y:12px}
+.r5{--y:68px}
+.r1 .card{--w:36px;--h:48px;--r:26px}
+.r2 .card{--w:40px;--h:53px;--r:44px}
+.r3 .card{--w:44px;--h:58px;--r:60px}
+.r4 .card{--w:48px;--h:64px;--r:74px}
+.r5 .card{--w:54px;--h:72px;--r:88px}
+
+/* 灯串 */
+.lights{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;z-index:3}
+.lights span{
+  position:absolute;left:0;top:0;width:4px;height:4px;margin:-2px 0 0 -2px;border-radius:50%;
+  background:radial-gradient(circle,#fff8e2,#ffc978 58%,rgba(255,180,90,.0));
+  box-shadow:0 0 7px 2px rgba(255,200,120,.7);
+  transform:translateY(var(--y)) rotateY(var(--a)) translateZ(var(--r));
+  animation:twinkle 2.8s ease-in-out infinite;
+  animation-delay:var(--d,0s);
+}
+@keyframes twinkle{0%,100%{opacity:.35;transform:translateY(var(--y)) rotateY(var(--a)) translateZ(var(--r)) scale(.85)}
+50%{opacity:1;transform:translateY(var(--y)) rotateY(var(--a)) translateZ(var(--r)) scale(1.15)}}
 
 /* 星星 */
 .star{
-  position:absolute;left:50%;top:50%;width:26px;height:26px;
-  transform:translate(-50%,calc(-50% - 160px));
+  position:absolute;left:50%;top:50%;width:24px;height:24px;
+  transform:translate(-50%,calc(-50% - 188px));
   z-index:5;pointer-events:none;
-  filter:drop-shadow(0 0 14px rgba(255,214,138,.92));
+  filter:drop-shadow(0 0 15px rgba(255,214,138,.95));
   animation:pulse 3.2s ease-in-out infinite;
 }
 @keyframes pulse{
-  0%,100%{transform:translate(-50%,calc(-50% - 160px)) scale(1);opacity:.9}
-  50%{transform:translate(-50%,calc(-50% - 160px)) scale(1.13);opacity:1}
+  0%,100%{transform:translate(-50%,calc(-50% - 188px)) scale(1);opacity:.9}
+  50%{transform:translate(-50%,calc(-50% - 188px)) scale(1.14);opacity:1}
 }
 
 /* 底座 */
 .base{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 174px));
-  display:flex;align-items:flex-end;gap:6px;z-index:6;pointer-events:none;
+  position:absolute;left:50%;top:50%;transform:translate(-50%,calc(-50% + 178px));
+  display:flex;align-items:flex-end;gap:7px;z-index:6;pointer-events:none;
 }
 .gift{position:relative;border-radius:3px;box-shadow:0 8px 20px rgba(0,0,0,.6)}
 .gift::before{content:"";position:absolute;top:50%;left:0;right:0;height:2.5px;transform:translateY(-50%);background:rgba(255,248,232,.6)}
 .gift::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2.5px;transform:translateX(-50%);background:rgba(255,248,232,.6)}
-.g1{width:26px;height:22px;background:linear-gradient(158deg,#b5382f,#751c17)}
-.g2{width:34px;height:28px;background:linear-gradient(158deg,#c9a25e,#8a6529)}
-.g3{width:22px;height:18px;background:linear-gradient(158deg,#2f6b52,#163c2c)}
+.g1{width:24px;height:20px;background:linear-gradient(158deg,#b5382f,#751c17)}
+.g2{width:32px;height:26px;background:linear-gradient(158deg,#c9a25e,#8a6529)}
+.g3{width:21px;height:17px;background:linear-gradient(158deg,#2f6b52,#163c2c)}
 
 .copy{flex:0 0 auto;text-align:center;padding:0 34px}
 .copy p{
-  font-family:var(--serif);font-size:clamp(.9rem,3.85vw,1.02rem);
-  line-height:1.95;letter-spacing:.09em;color:rgba(244,238,229,.82);
+  font-family:var(--serif);font-size:clamp(.88rem,3.75vw,1rem);
+  line-height:1.9;letter-spacing:.09em;color:rgba(244,238,229,.82);
 }
 .copy .en{
-  margin-top:10px;font-family:var(--serif);font-style:italic;
-  font-size:9.5px;letter-spacing:.34em;color:rgba(230,199,147,.4);
+  margin-top:9px;font-family:var(--serif);font-style:italic;
+  font-size:9px;letter-spacing:.34em;color:rgba(230,199,147,.4);
 }
 
 /* 音乐 */
 #music{
-  position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:20;
-  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  position:fixed;right:15px;bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:20;
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
   background:rgba(12,16,32,.66);border:1px solid rgba(230,199,147,.28);
-  color:var(--gold);font-size:14px;
+  color:var(--gold);font-size:13px;
 }
 #music::before{content:"♪"}
 #music.on{animation:spin 7s linear infinite}
+#music.hint{animation:hintPulse 1.6s ease-in-out infinite;border-color:rgba(230,199,147,.75)}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes hintPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(230,199,147,.35);transform:scale(1)}
+  50%{box-shadow:0 0 0 9px rgba(230,199,147,0);transform:scale(1.1)}
+}
 
 @media(min-width:520px){
-  .r1 .card{--w:50px;--h:66px;--r:46px}
-  .r2 .card{--w:58px;--h:78px;--r:78px}
-  .r3 .card{--w:66px;--h:88px;--r:108px}
-  .r4 .card{--w:76px;--h:100px;--r:136px}
+  .r1 .card{--w:42px;--h:56px;--r:32px}
+  .r2 .card{--w:48px;--h:64px;--r:54px}
+  .r3 .card{--w:54px;--h:72px;--r:74px}
+  .r4 .card{--w:60px;--h:80px;--r:90px}
+  .r5 .card{--w:66px;--h:88px;--r:106px}
   .scene{perspective:1800px}
+  .trunk{width:21px;height:68px;transform:translate(-50%,calc(-50% + 161px))}
+  .base{transform:translate(-50%,calc(-50% + 216px))}
 }
 @media(prefers-reduced-motion:reduce){.star{animation:none}}
 </style>
@@ -161,46 +203,43 @@ body{
   <div class="scene">
     <div class="glow"></div>
     <div class="cone"></div>
+    <div class="trunk"></div>
 
     <svg class="star" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 1.6l2.46 6.9 7.34.28-5.76 4.54 2.02 7.06L12 16.06 5.94 20.4l2.02-7.06L2.2 8.78l7.34-.28z" fill="#ffdf9c"/>
     </svg>
 
     <div class="tree" id="tree">
+      <div class="lights" id="lights"></div>
       <div class="ring r1">
-        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IMcYbEEjNoWrF7xTjeCc59mUnFe" alt=""></div>
-        <div class="card" style="--a:120deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JAhxbneLWoCn8yxZSF2c80ocngh" alt=""></div>
-        <div class="card" style="--a:240deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/R3SKbsyDCosbSfxT4ntcI1gGnyd" alt=""></div>
+        <div class="card" style="--a:0deg"><img data-src="p04.jpg" alt=""></div>
+        <div class="card" style="--a:180deg"><img data-src="p19.jpg" alt=""></div>
       </div>
-
       <div class="ring r2">
-        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JcI3b99yWowpxvxsN7gc5kyQnoe" alt=""></div>
-        <div class="card" style="--a:72deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ByzEbSxNyo4zbEx9OJMcWivmnIc" alt=""></div>
-        <div class="card" style="--a:144deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AswlbtgThoIvgdxKIDHc7rY6nOh" alt=""></div>
-        <div class="card" style="--a:216deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/F35ebvtFyoCOLzxhSOwcmUEonSg" alt=""></div>
-        <div class="card" style="--a:288deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VnKHbU9C5oWfM5xNT2Yc1WsInld" alt=""></div>
+        <div class="card" style="--a:0deg"><img data-src="p05.jpg" alt=""></div>
+        <div class="card" style="--a:120deg"><img data-src="p08.jpg" alt=""></div>
+        <div class="card" style="--a:240deg"><img data-src="p03.jpg" alt=""></div>
       </div>
-
       <div class="ring r3">
-        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/MRl2bIA0koMDM7xeLvtc4AIqnUk" alt=""></div>
-        <div class="card" style="--a:51deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Ke1CbkpYVoPmz3xxLCzcyHsfnKg" alt=""></div>
-        <div class="card" style="--a:103deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/IorbbrHGeozcttxE5nscY2DLn44" alt=""></div>
-        <div class="card" style="--a:154deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/LS1VbukeVouh9IxatAjcYqKsnNg" alt=""></div>
-        <div class="card" style="--a:206deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZxubbABr3oZ9wZxAGVGcKoRbnIb" alt=""></div>
-        <div class="card" style="--a:257deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UvtvbpPi3ojcD3xqpEDcPEVXn8c" alt=""></div>
-        <div class="card" style="--a:309deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Gm3objGNNop68ixm2UmcnZORncd" alt=""></div>
+        <div class="card" style="--a:0deg"><img data-src="p02.jpg" alt=""></div>
+        <div class="card" style="--a:90deg"><img data-src="p14.jpg" alt=""></div>
+        <div class="card" style="--a:180deg"><img data-src="p11.jpg" alt=""></div>
+        <div class="card" style="--a:270deg"><img data-src="p15.jpg" alt=""></div>
       </div>
-
       <div class="ring r4">
-        <div class="card" style="--a:0deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XgLybFVvXo6DHfxm1o6cxBYWnUg" alt=""></div>
-        <div class="card" style="--a:40deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Xp4ib7umuoh1bhxluOmc0Ladnng" alt=""></div>
-        <div class="card" style="--a:80deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/CaAxbPnooo7Cc7xkEDfc4fYHnOn" alt=""></div>
-        <div class="card" style="--a:120deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E3zLbCTiYoCQZox1IPjcfibMnQP" alt=""></div>
-        <div class="card" style="--a:160deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TpEFbdTdQoUz1wxTWcbcauSXn0g" alt=""></div>
-        <div class="card" style="--a:200deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/HFl9bJtchoMVvUxErolcvzx2nGh" alt=""></div>
-        <div class="card" style="--a:240deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/WueNbkGk8ofQstxxSgtcm34Mnog" alt=""></div>
-        <div class="card" style="--a:280deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Q10JbGSPboy4WZxtUmXcmpj8nBf" alt=""></div>
-        <div class="card" style="--a:320deg"><img data-src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Am19b84ReoqdOgxR8dHc8s6Jnfd" alt=""></div>
+        <div class="card" style="--a:0deg"><img data-src="p10.jpg" alt=""></div>
+        <div class="card" style="--a:72deg"><img data-src="p20.jpg" alt=""></div>
+        <div class="card" style="--a:144deg"><img data-src="p07.jpg" alt=""></div>
+        <div class="card" style="--a:216deg"><img data-src="p12.jpg" alt=""></div>
+        <div class="card" style="--a:288deg"><img data-src="p13.jpg" alt=""></div>
+      </div>
+      <div class="ring r5">
+        <div class="card" style="--a:0deg"><img data-src="p18.jpg" alt=""></div>
+        <div class="card" style="--a:60deg"><img data-src="p01.jpg" alt=""></div>
+        <div class="card" style="--a:120deg"><img data-src="p09.jpg" alt=""></div>
+        <div class="card" style="--a:180deg"><img data-src="p17.jpg" alt=""></div>
+        <div class="card" style="--a:240deg"><img data-src="p16.jpg" alt=""></div>
+        <div class="card" style="--a:300deg"><img data-src="p06.jpg" alt=""></div>
       </div>
     </div>
 
@@ -263,7 +302,22 @@ body{
   window.addEventListener('resize', function () { clearTimeout(window.__rz); window.__rz = setTimeout(resize, 200); });
   requestAnimationFrame(loop);
 
-  /* ---------- 照片串行载入（避免并发被 CDN 拒） ---------- */
+  /* ---------- 灯串 ---------- */
+  var lightsBox = document.getElementById('lights');
+  [[-124, 40, 10], [-70, 60, 12], [-16, 76, 13], [38, 92, 14]].forEach(function (cfg) {
+    var y = cfg[0], r = cfg[1], n = cfg[2];
+    for (var i = 0; i < n; i++) {
+      var s = document.createElement('span');
+      var a = 360 / n * i;
+      s.style.setProperty('--a', a + 'deg');
+      s.style.setProperty('--r', r + 'px');
+      s.style.setProperty('--y', y + 'px');
+      s.style.setProperty('--d', (a / 360 * 2.4).toFixed(2) + 's');
+      lightsBox.appendChild(s);
+    }
+  });
+
+  /* ---------- 照片 3 路并发载入 ---------- */
   var imgs = [].slice.call(document.querySelectorAll('.card img'));
   var nextIdx = 0;
   function worker() {
@@ -286,17 +340,16 @@ body{
       probe.src = src;
     })();
   }
-  /* 3 路并发：比 24 张齐发不易被 CDN 拒，又比纯串行快 3 倍 */
-  for (var w = 0; w < 3; w++) setTimeout(worker, w * 60);
+  for (var w = 0; w < 3; w++) setTimeout(worker, w * 50);
 
-  /* ---------- 旋转（卡片 billboard 跟随） ---------- */
+  /* ---------- 旋转 ---------- */
   var tree = document.getElementById('tree');
-  var rot = -10, vel = 0.15, dragging = false, lastX = 0, resumeAt = 0;
+  var rot = -10, vel = 0.145, dragging = false, lastX = 0, resumeAt = 0;
   function tick() {
     var now = performance.now();
     if (!dragging && now > resumeAt) {
       rot += vel;
-      if (vel < 0.15) vel += 0.004;
+      if (vel < 0.145) vel += 0.004;
     }
     tree.style.transform = 'rotateY(' + rot.toFixed(2) + 'deg)';
     tree.style.setProperty('--spin', rot.toFixed(2) + 'deg');
@@ -329,13 +382,12 @@ body{
     dragging = false; resumeAt = performance.now() + 900;
   });
 
-  /* ---------- 圣诞音乐：Jingle Bells + 低音铺底（八音盒音色） ---------- */
+  /* ---------- 圣诞音乐：Jingle Bells · 八音盒 ---------- */
   var AC = null, master = null, playing = false, timer = null, btn = document.getElementById('music');
   var N = {
     G3: 196.00, A3: 220.00, B3: 246.94, F3: 174.61,
     C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00
   };
-
   var SONG = [
     ['E4',1],['E4',1],['E4',2],
     ['E4',1],['E4',1],['E4',2],
@@ -351,7 +403,6 @@ body{
     ['F4',1],['E4',1],['E4',2],
     ['G4',1],['G4',1],['F4',1],['D4',1],['C4',4]
   ];
-  /* 每小节一个低音，铺出次中音和声 */
   var BASS = ['C4','G3','C4','F3','C4','G3','C4','F3','C4','G3','C4'];
   var BEAT = 0.40;
 
@@ -395,8 +446,6 @@ body{
       bell(f, t, Math.max(0.26, d * 0.92));
       t += d;
     }
-    /* 低音：每 4 拍一次，音量压低 */
-    var bi = 0;
     for (var b = 0; b < BASS.length; b++) {
       bell(N[BASS[b]] * 0.5, bar + b * 4 * BEAT, 1.5, 0.34);
     }
@@ -404,26 +453,58 @@ body{
     timer = setTimeout(function () { if (playing) scheduleLoop(); }, total);
   }
 
-  btn.addEventListener('click', function () {
+  function startMusic() {
+    if (playing) return true;
     if (!AC) initAudio();
     if (AC.state === 'suspended') AC.resume();
-    if (!playing) {
-      playing = true; btn.classList.add('on'); scheduleLoop();
-    } else {
-      playing = false; btn.classList.remove('on');
-      if (timer) { clearTimeout(timer); timer = null; }
-      if (AC.state === 'running') AC.suspend();
-    }
+    playing = true;
+    btn.classList.add('on');
+    btn.classList.remove('hint');
+    scheduleLoop();
+    return true;
+  }
+
+  function stopMusic() {
+    playing = false;
+    btn.classList.remove('on');
+    if (timer) { clearTimeout(timer); timer = null; }
+    if (AC && AC.state === 'running') AC.suspend();
+  }
+
+  btn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (playing) stopMusic(); else startMusic();
   });
 
-  var firstTouch = true;
-  document.addEventListener('touchstart', function () {
-    if (!firstTouch) return;
-    firstTouch = false;
-    if (!AC) initAudio();
-    if (AC.state === 'suspended') AC.resume();
-    if (!playing) { playing = true; btn.classList.add('on'); scheduleLoop(); }
-  }, { once: true, passive: true });
+  /* 尽量自动播放：先直接试一次，再把各种首次交互都挂成触发器 */
+  function tryAuto() {
+    if (playing) return;
+    try {
+      if (!AC) initAudio();
+      if (AC.state === 'running') { startMusic(); return; }
+      var p = AC.resume();
+      if (p && p.then) {
+        p.then(function () {
+          if (AC.state === 'running' && !playing) startMusic();
+        })['catch'](function () {});
+      }
+    } catch (err) {}
+  }
+
+  setTimeout(tryAuto, 350);
+  window.addEventListener('load', tryAuto);
+
+  ['touchstart', 'touchend', 'pointerdown', 'mousedown', 'click', 'keydown', 'scroll', 'touchmove']
+    .forEach(function (ev) {
+      document.addEventListener(ev, function () { if (!playing) tryAuto(); }, { passive: true });
+    });
+
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden && !playing) tryAuto();
+  });
+
+  /* 3 秒还没响，音符按钮呼吸提示 */
+  setTimeout(function () { if (!playing) btn.classList.add('hint'); }, 3000);
 })();
 </script>
 </body>
